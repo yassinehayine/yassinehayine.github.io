@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yassine HAYINE — Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #080c14;
+      --bg2:       #0d1421;
+      --bg3:       #111827;
+      --card:      #141e2e;
+      --border:    #1e2d42;
+      --blue:      #00b4d8;
+      --cyan:      #48cae4;
+      --blue-dim:  #0096c7;
+      --text:      #e2e8f0;
+      --muted:     #7a8fa6;
+      --white:     #ffffff;
+      --font-sans: 'Space Grotesk', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--blue-dim); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 2.5rem;
+      background: rgba(8,12,20,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-mono);
+      color: var(--blue);
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,180,216,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,180,216,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(0,180,216,0.08) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      text-align: center; max-width: 780px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--blue);
+      background: rgba(0,180,216,0.08);
+      border: 1px solid rgba(0,180,216,0.2);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.08em;
+    }
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name span { color: var(--blue); }
+    .hero-title {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--bg);
+    }
+    .btn-primary:hover { background: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,180,216,0.3); }
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 1px solid var(--blue);
+    }
+    .btn-outline:hover { background: rgba(0,180,216,0.08); transform: translateY(-2px); }
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint::after {
+      content: '';
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--blue), transparent);
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--blue);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .divider {
+      width: 50px; height: 2px;
+      background: var(--blue);
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .about-stat {
+      display: flex; flex-direction: column;
+      padding: 1.25rem 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.2s;
+    }
+    .about-stat:hover { border-color: var(--blue); }
+    .about-stat-num {
+      font-size: 2rem; font-weight: 700; color: var(--blue);
+      font-family: var(--font-mono);
+    }
+    .about-stat-label { color: var(--muted); font-size: 0.88rem; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      background: rgba(0,180,216,0.07);
+      border: 1px solid rgba(0,180,216,0.15);
+      color: var(--cyan);
+      border-radius: 6px;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: all 0.25s;
+    }
+    .skill-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,180,216,0.08);
+    }
+    .skill-card-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+    .skill-card-title {
+      font-weight: 600; font-size: 1rem;
+      color: var(--white); margin-bottom: 1rem;
+    }
+    .skill-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 4px;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg2); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex; flex-direction: column;
+      transition: all 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(0,180,216,0.3); box-shadow: 0 16px 50px rgba(0,180,216,0.08); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .project-title { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+    .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.25rem; flex: 1; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+    .stack-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      background: rgba(0,180,216,0.07);
+      border: 1px solid rgba(0,180,216,0.15);
+      color: var(--cyan);
+      border-radius: 4px;
+    }
+    .project-links { display: flex; gap: 0.75rem; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600;
+      text-decoration: none;
+      color: var(--blue);
+      padding: 0.4rem 0.9rem;
+      border: 1px solid rgba(0,180,216,0.3);
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .project-link:hover { background: rgba(0,180,216,0.1); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-card {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.2s;
+      margin-bottom: 1rem;
+    }
+    .contact-card:hover { border-color: var(--blue); transform: translateX(6px); }
+    .contact-icon { font-size: 1.5rem; width: 44px; text-align: center; }
+    .contact-info { display: flex; flex-direction: column; }
+    .contact-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .contact-value { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.04em; }
+    .form-input, .form-textarea {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--blue); }
+    .form-textarea { resize: vertical; min-height: 130px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+    }
+    footer span { color: var(--blue); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1rem; }
+      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+      section { padding: 4rem 1.25rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-links a { font-size: 0.75rem; }
+      .hero-cta { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">YH.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content fade-up visible">
+    <div class="hero-tag">🇲🇦 Based in Fès, Morocco · Open to Work</div>
+    <h1 class="hero-name">Yassine <span>HAYINE</span></h1>
+    <p class="hero-title">Software Developer &nbsp;/&nbsp; Java & Web</p>
+    <p class="hero-desc">
+      I build real-world software — from carpooling platforms and AI game engines
+      to school management systems. Currently mastering Spring Boot & React.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work →</a>
+      <a href="mailto:yassinehayine@gmail.com" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="fade-up">
+        <p class="section-label">// about me</p>
+        <h2 class="section-title">Passionate about building things that work.</h2>
+        <div class="divider"></div>
+        <p class="section-sub">
+          I'm a software developer from Fès, Morocco, studying at ESISA. I love turning ideas
+          into real, functional software — whether it's a low-level C program, a web API,
+          or a mobile app. I'm driven by curiosity and always leveling up.
+        </p>
+        <div class="about-tags" style="margin-top:1.5rem;">
+          <span class="tag">🎓 ESISA Student</span>
+          <span class="tag">🔭 Learning Spring Boot</span>
+          <span class="tag">🌍 Arabic · French · English</span>
+          <span class="tag">💼 Open to Internship</span>
+          <span class="tag">🤝 Open to Freelance</span>
+        </div>
+      </div>
+      <div class="about-info fade-up">
+        <div class="about-stat">
+          <span class="about-stat-num">5+</span>
+          <span class="about-stat-label">Real-world projects completed</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-num">7+</span>
+          <span class="about-stat-label">Programming languages mastered</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-num">3</span>
+          <span class="about-stat-label">Languages spoken</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-num">∞</span>
+          <span class="about-stat-label">Curiosity & motivation to learn</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">// skills & tools</p>
+    <h2 class="section-title">What I work with.</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">⚙️</div>
+        <div class="skill-card-title">Languages</div>
+        <div class="skill-badges">
+          <span class="badge">Java</span><span class="badge">C</span>
+          <span class="badge">C++</span><span class="badge">C#</span>
+          <span class="badge">Python</span><span class="badge">R</span>
+          <span class="badge">JavaScript</span><span class="badge">HTML</span>
+          <span class="badge">CSS</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🗄️</div>
+        <div class="skill-card-title">Databases</div>
+        <div class="skill-badges">
+          <span class="badge">MySQL</span>
+          <span class="badge">PostgreSQL</span>
+          <span class="badge">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🔧</div>
+        <div class="skill-card-title">Tools & Platforms</div>
+        <div class="skill-badges">
+          <span class="badge">Git</span><span class="badge">GitHub</span>
+          <span class="badge">Postman</span><span class="badge">npm</span>
+          <span class="badge">Linux</span><span class="badge">Windows</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🚀</div>
+        <div class="skill-card-title">Currently Learning</div>
+        <div class="skill-badges">
+          <span class="badge">React</span>
+          <span class="badge">Spring Boot</span>
+          <span class="badge">Node.js</span>
+          <span class="badge">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">💡</div>
+        <div class="skill-card-title">IDEs & Editors</div>
+        <div class="skill-badges">
+          <span class="badge">VS Code</span>
+          <span class="badge">Eclipse</span>
+          <span class="badge">IntelliJ</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🧠</div>
+        <div class="skill-card-title">Concepts</div>
+        <div class="skill-badges">
+          <span class="badge">OOP</span><span class="badge">MVC</span>
+          <span class="badge">REST API</span><span class="badge">Minimax AI</span>
+          <span class="badge">Data Analysis</span><span class="badge">UML</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">// featured projects</p>
+    <h2 class="section-title">Things I've built.</h2>
+    <div class="divider"></div>
+    <div class="projects-grid">
+
+      <div class="project-card fade-up">
+        <div class="project-icon">🗺️</div>
+        <div class="project-title">AtlasWay</div>
+        <p class="project-desc">
+          A full-stack Moroccan carpooling platform — Web frontend, React Native mobile app,
+          and a Node.js/Express REST API backend. Inspired by BlaBlaCar, built for Morocco.
+          Features ride posting, search, and an integrated AI chatbot (AtlasBot).
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">React Native</span>
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">Express</span>
+          <span class="stack-tag">MongoDB</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/yassinehayine/AtlasWay" class="project-link" target="_blank">
+            ↗ GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">♟️</div>
+        <div class="project-title">Chess Game</div>
+        <p class="project-desc">
+          A fully functional Chess game built in C with a Qt graphical interface.
+          Complete game logic, move validation, piece rendering, and smooth UI interactions.
+          Low-level programming with a polished visual result.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">C</span>
+          <span class="stack-tag">Qt</span>
+          <span class="stack-tag">Graphics</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/yassinehayine/Chess-Game" class="project-link" target="_blank">
+            ↗ GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">🔴</div>
+        <div class="project-title">Puissance 4 — AI Edition</div>
+        <p class="project-desc">
+          Connect 4 with an unbeatable AI opponent powered by the Minimax algorithm.
+          Built in Python. The AI evaluates board states recursively to make optimal moves.
+          A great example of applied game theory and artificial intelligence.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Minimax AI</span>
+          <span class="stack-tag">Game Logic</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/yassinehayine/Puissance4-AI" class="project-link" target="_blank">
+            ↗ GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">🏫</div>
+        <div class="project-title">Gestion École</div>
+        <p class="project-desc">
+          A school management system built in C. Handles student records,
+          class assignments, grade management, and administrative data.
+          Demonstrates strong fundamentals in systems programming and data structures.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">C</span>
+          <span class="stack-tag">Data Structures</span>
+          <span class="stack-tag">File I/O</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/yassinehayine/Gestion-Ecole" class="project-link" target="_blank">
+            ↗ GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">🚗</div>
+        <div class="project-title">Site Location de Voiture</div>
+        <p class="project-desc">
+          A car rental website with a clean web interface. Users can browse vehicles,
+          check availability, and submit rental requests. Built with HTML, CSS, and JavaScript.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">HTML</span>
+          <span class="stack-tag">CSS</span>
+          <span class="stack-tag">JavaScript</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/yassinehayine" class="project-link" target="_blank">
+            ↗ GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">💼</div>
+        <div class="project-title">Plateforme Freelance</div>
+        <p class="project-desc">
+          A freelance marketplace website where clients can post jobs and freelancers
+          can apply. Built with web technologies, showcasing full front-end design
+          and layout skills.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">HTML</span>
+          <span class="stack-tag">CSS</span>
+          <span class="stack-tag">JavaScript</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/yassinehayine" class="project-link" target="_blank">
+            ↗ GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">// contact</p>
+    <h2 class="section-title">Let's work together.</h2>
+    <div class="divider"></div>
+    <div class="contact-inner">
+      <div class="fade-up">
+        <p class="section-sub" style="margin-bottom:2rem;">
+          I'm actively looking for internship opportunities, freelance missions,
+          and junior developer positions. Don't hesitate to reach out!
+        </p>
+        <a href="mailto:yassinehayine@gmail.com" class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-info">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">yassinehayine@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://github.com/yassinehayine" target="_blank" class="contact-card">
+          <div class="contact-icon">🐙</div>
+          <div class="contact-info">
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/yassinehayine</span>
+          </div>
+        </a>
+        <div class="contact-card" style="cursor:default;">
+          <div class="contact-icon">📍</div>
+          <div class="contact-info">
+            <span class="contact-label">Location</span>
+            <span class="contact-value">Fès, Morocco 🇲🇦</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form fade-up">
+        <div class="form-group">
+          <label class="form-label">Your name</label>
+          <input class="form-input" type="text" placeholder="John Doe" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your email</label>
+          <input class="form-input" type="email" placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Hi Yassine, I'd like to discuss..."></textarea>
+        </div>
+        <a href="mailto:yassinehayine@gmail.com" class="btn btn-primary" style="text-align:center; width:100%;">
+          Send Message →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & Built by <span>Yassine HAYINE</span> · Fès, Morocco 🇲🇦 · <span>2025</span></p>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
